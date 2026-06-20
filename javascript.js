@@ -17,7 +17,6 @@ const showNotification = (message, isError = false) => {
     }, 3000);
 };
 
-// Function to get current Date, Day and Time
 const getFormattedDateTime = () => {
     const now = new Date();
     const options = { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' };
@@ -26,12 +25,10 @@ const getFormattedDateTime = () => {
     return `${dateDay} | ${time}`;
 };
 
-// LocalStorage-la save panna
 const saveToLocalStorage = () => {
     localStorage.setItem('booksky_books', JSON.stringify(books));
 };
 
-// UI-la books-ah render panna
 const renderBooks = () => {
     const bookContainer = document.getElementById("bookContainer");
     bookContainer.innerHTML = ""; 
@@ -95,7 +92,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const bookDescription = document.getElementById("bookDescription");
     const modalTitle = document.getElementById("modalTitle");
 
-    // Page load aagumbodhu localstorage-la irukka data-va render panrom
     renderBooks();
     
     const clearInputs = () => {
@@ -126,7 +122,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         if(editingId !== null) {
-            // Edit book logic
             const bookIndex = books.findIndex(b => b.id === editingId);
             if(bookIndex !== -1) {
                 books[bookIndex].title = bookTitle.value;
@@ -136,9 +131,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 showNotification("Book updated successfully!");
             }
         } else {
-            // Add new book logic
             const newBook = {
-                id: Date.now(), // Unique ID generate panrom
+                id: Date.now(),
                 title: bookTitle.value,
                 author: bookAuthor.value,
                 description: bookDescription.value,
@@ -152,7 +146,6 @@ document.addEventListener("DOMContentLoaded", () => {
         saveToLocalStorage();
         renderBooks();
 
-        // Check if search is active after render
         const searchEvent = new Event('input');
         searchInput.dispatchEvent(searchEvent);
 
@@ -166,7 +159,6 @@ document.addEventListener("DOMContentLoaded", () => {
         saveBtn.innerText = "Add";
     });
 
-    // SEARCH FUNCTIONALITY
     searchInput.addEventListener("input", function() {
         const query = this.value.toLowerCase().trim();
         const cards = document.querySelectorAll(".book-col");
@@ -191,7 +183,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 
-// Window global scope-la functions expose panrom (HTML inline onclick-ku work aaga)
 window.removeBook = (id) => {
     const targetCard = document.getElementById(`book-${id}`);
     if (targetCard) {
