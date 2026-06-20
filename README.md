@@ -15,7 +15,7 @@ Check out the live project here: [Booksky App](https://booksky-mds.netlify.app/)
 
 ### Technologies Used
 * **HTML5:** For the basic structure of the web pages.
-* **JavaScript (Vanilla):** For logic, event handling, and dynamic DOM manipulation to perform real-time CRUD (Create, Read, Update, Delete) operations without page reloads.
+* **JavaScript (Vanilla):** For logic, event handling, and dynamic DOM manipulation to perform real-time CRUD (Create, Read, Update, Delete) operations with localstorage.
 
 
 ### How to Run Locally
